@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang — SepatuKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">SepatuKu</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="cart.html" class="active">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cart-section">
+      <h1>Keranjang</h1>
+
+      <p id="cartEmpty" class="empty-msg" style="display:none">Keranjang masih kosong. <a href="index.html" style="color:#fff;text-decoration:underline">Mulai belanja</a></p>
+
+      <table id="cartTable" class="cart-table">
+        <thead>
+          <tr>
+            <th>Produk</th><th>Ukuran</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+
+      <div class="cart-footer">
+        <p class="cart-total">Total: <span id="cartTotal">Rp 0</span></p>
+        <a href="checkout.html" class="btn-primary">Lanjut Checkout</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SepatuKu — Individual Project</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

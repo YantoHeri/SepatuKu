@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SepatuKu — Toko Sepatu Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">SepatuKu</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Sepatu<br>Tanpa Batas</h1>
+        <p>Koleksi kasual, formal, dan olahraga dalam satu tempat.</p>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Cari nama sepatu...">
+      <select id="kategoriFilter">
+        <option value="">Semua Kategori</option>
+        <option>Kasual & Harian</option>
+        <option>Formal</option>
+        <option>Olahraga & Outdoor</option>
+      </select>
+      <select id="subFilter">
+        <option value="">Semua Sub-Kategori</option>
+      </select>
+    </section>
+
+    <section id="katalog" class="product-grid"></section>
+  </main>
+
+  <!-- MODAL UKURAN -->
+  <div id="modalUkuran" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalNama"></h2>
+      <p id="modalHarga"></p>
+      <label>Pilih Ukuran</label>
+      <div id="sizeOptions" class="size-options"></div>
+      <div class="modal-actions">
+        <button id="btnBatal">Batal</button>
+        <button id="btnTambah">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 SepatuKu — Individual Project</p>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Anime.js v4 UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+
+  <!-- Motion (untuk parallax hero) -->
+  <script type="module">
+    import { scroll, animate } from 'https://cdn.jsdelivr.net/npm/motion@latest/+esm';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      const hero = document.querySelector('.hero-inner');
+      if (hero) {
+        scroll(
+          animate(hero, { y: [0, 60] }),
+          { target: document.querySelector('.hero') }
+        );
+      }
+    }
+  </script>
+</body>
+</html>
