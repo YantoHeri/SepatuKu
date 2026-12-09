@@ -14,14 +14,12 @@ function updateCartBadge() {
   const $badge = $("#cartBadge");
   if ($badge.length) {
     $badge.text(total);
-    // Motion: badge pop saat berubah
     if (window.Motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Motion.animate("#cartBadge", { scale: [1.35, 1] }, { duration: 0.3 });
     }
   }
 }
 
-/* ===== TAMBAH KE KERANJANG ===== */
 function tambahKeCart(produk, ukuran) {
   const cart = getCart();
   const existing = cart.find(i => i.id === produk.id && i.ukuran === ukuran);
@@ -38,7 +36,6 @@ function tambahKeCart(produk, ukuran) {
   alert(`${produk.nama} (size ${ukuran}) ditambahkan ke keranjang.`);
 }
 
-/* ===== RENDER KERANJANG (jQuery) ===== */
 function renderCart() {
   const cart = getCart();
   const $tbody = $("#cartBody").empty();
@@ -56,6 +53,18 @@ function renderCart() {
   $.each(cart, function (index, item) {
     const subtotal = item.harga * item.qty;
     total += subtotal;
+    
+    // Cari data produk asli untuk mendapatkan daftar ukuran yang tersedia
+    const produkAsli = produkSepatu.find(p => p.id === item.id);
+    const opsiUkuran = produkAsli ? produkAsli.ukuran : [item.ukuran];
+
+    // Buat dropdown untuk edit ukuran
+    let selectHtml = `<select class="edit-ukuran" data-idx="${index}">`;
+    opsiUkuran.forEach(u => {
+      selectHtml += `<option value="${u}" ${Number(u) === Number(item.ukuran) ? 'selected' : ''}>${u}</option>`;
+    });
+    selectHtml += `</select>`;
+
     $tbody.append(`
       <tr>
         <td data-label="Produk">
@@ -63,7 +72,7 @@ function renderCart() {
                onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect fill=%22%23111%22 width=%2280%22 height=%2280%22/></svg>'">
           ${item.nama}
         </td>
-        <td data-label="Ukuran">${item.ukuran}</td>
+        <td data-label="Ukuran">${selectHtml}</td>
         <td data-label="Harga">Rp ${item.harga.toLocaleString("id-ID")}</td>
         <td data-label="Qty">
           <button class="qty-btn minus" data-idx="${index}">−</button>
@@ -77,7 +86,6 @@ function renderCart() {
   $("#cartTotal").text("Rp " + total.toLocaleString("id-ID"));
 }
 
-/* ===== EVENT jQuery ===== */
 $(document).ready(function () {
   renderCart();
   updateCartBadge();
@@ -100,5 +108,29 @@ $(document).ready(function () {
     const cart = getCart();
     cart.splice($(this).data("idx"), 1);
     saveCart(cart); renderCart();
+  });
+
+  // ===== FITUR BARU: EDIT UKURAN =====
+  $(document).on("change", ".edit-ukuran", function () {
+    const index = $(this).data("idx");
+    const newSize = $(this).val();
+    const cart = getCart();
+    
+    // Cek apakah ukuran baru sudah ada di keranjang untuk produk yang sama
+    const existingItemIndex = cart.findIndex((item, i) => 
+      i !== index && item.id === cart[index].id && item.ukuran === newSize
+    );
+
+    if (existingItemIndex !== -1) {
+      // Jika ukuran baru sudah ada, gabungkan qty-nya dan hapus baris yang lama
+      cart[existingItemIndex].qty += cart[index].qty;
+      cart.splice(index, 1);
+    } else {
+      // Jika belum ada, langsung ganti ukurannya
+      cart[index].ukuran = newSize;
+    }
+
+    saveCart(cart);
+    renderCart(); // Render ulang untuk merapikan urutan
   });
 });

@@ -5,19 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Keranjang — SepatuKu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
   <header>
     <nav class="navbar">
       <a href="index.html" class="logo">SepatuKu</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="about.html">Tentang</a></li>
-        <li><a href="cart.html" class="active">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="history.html">Riwayat</a></li>
+          <li><a href="cart.html" class="active">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema"></button>
+      </div>
     </nav>
   </header>
 
@@ -25,7 +31,7 @@
     <section class="cart-section">
       <h1>Keranjang</h1>
 
-      <p id="cartEmpty" class="empty-msg" style="display:none">Keranjang masih kosong. <a href="index.html" style="color:#fff;text-decoration:underline">Mulai belanja</a></p>
+      <p id="cartEmpty" class="empty-msg" style="display:none">Keranjang masih kosong. <a href="index.html" class="inline-link">Mulai belanja</a></p>
 
       <table id="cartTable" class="cart-table">
         <thead>
@@ -44,7 +50,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 SepatuKu — Individual Project</p>
+    <p>&copy; 2026 SepatuKu — Hyerio</p>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

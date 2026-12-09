@@ -1,6 +1,5 @@
 const ORDER_KEY = "sepatuKu_orders";
 
-/* ===== VALIDASI FORM ===== */
 function validasiForm() {
   let valid = true;
   const rules = [
@@ -31,7 +30,6 @@ function validasiForm() {
   return valid;
 }
 
-/* ===== TOTAL & RIWAYAT ===== */
 function renderCheckoutTotal() {
   const cart = getCart();
   const total = cart.reduce((s, i) => s + i.harga * i.qty, 0);
@@ -39,26 +37,7 @@ function renderCheckoutTotal() {
     "Rp " + total.toLocaleString("id-ID");
 }
 
-function renderRiwayat() {
-  const orders = JSON.parse(localStorage.getItem(ORDER_KEY)) || [];
-  const list = document.getElementById("riwayatList");
-  if (orders.length === 0) {
-    list.innerHTML = "<p class='empty-msg'>Belum ada pesanan.</p>";
-    return;
-  }
-  list.innerHTML = "";
-  orders.slice().reverse().forEach(o => {
-    list.innerHTML += `
-      <article class="order-card">
-        <h4>Pesanan #${o.noOrder}</h4>
-        <p><strong>${o.nama}</strong> — ${o.metode}</p>
-        <p>${o.items.length} item — Total: <strong>Rp ${o.total.toLocaleString("id-ID")}</strong></p>
-        <small>${new Date(o.tanggal).toLocaleString("id-ID")}</small>
-      </article>`;
-  });
-}
-
-/* ===== SUBMIT ===== */
+// ===== SUBMIT FORM CHECKOUT =====
 document.getElementById("formOrder").addEventListener("submit", function (e) {
   e.preventDefault();
   if (!validasiForm()) return alert("Periksa kembali data Anda.");
@@ -66,12 +45,14 @@ document.getElementById("formOrder").addEventListener("submit", function (e) {
   const cart = getCart();
   if (cart.length === 0) return alert("Keranjang masih kosong!");
 
+  const teleponInput = document.getElementById("telepon").value.trim();
   const total = cart.reduce((s, i) => s + i.harga * i.qty, 0);
+
   const order = {
     noOrder : "SK-" + Date.now(),
     nama    : document.getElementById("nama").value.trim(),
     email   : document.getElementById("email").value.trim(),
-    telepon : document.getElementById("telepon").value.trim(),
+    telepon : teleponInput,
     alamat  : document.getElementById("alamat").value.trim(),
     metode  : document.getElementById("metode").value,
     items   : cart,
@@ -90,10 +71,10 @@ document.getElementById("formOrder").addEventListener("submit", function (e) {
 
   this.reset();
   renderCheckoutTotal();
-  renderRiwayat();
+  window.location.href = `history.html?tel=${encodeURIComponent(teleponInput)}`;
 });
 
 document.addEventListener("DOMContentLoaded", () => {
   renderCheckoutTotal();
-  renderRiwayat();
+  if (typeof updateCartBadge === "function") updateCartBadge();
 });

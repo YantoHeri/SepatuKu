@@ -5,78 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout — SepatuKu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
   <header>
     <nav class="navbar">
       <a href="index.html" class="logo">SepatuKu</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="about.html">Tentang</a></li>
-        <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="history.html">Riwayat</a></li>
+          <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema"></button>
+      </div>
     </nav>
   </header>
 
   <main>
     <section class="checkout-section">
       <h1>Checkout</h1>
+      <p class="section-subtitle">Lengkapi data pengiriman dan pembayaran Anda di bawah ini.</p>
 
-      <form id="formOrder" novalidate>
-        <div class="form-group">
-          <label for="nama">Nama Lengkap *</label>
-          <input type="text" id="nama" name="nama">
-          <small class="error" id="errNama"></small>
-        </div>
+      <div class="checkout-card">
+        <form id="formOrder" novalidate>
+          <div class="form-group">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap">
+            <small class="error" id="errNama"></small>
+          </div>
 
-        <div class="form-group">
-          <label for="email">Email *</label>
-          <input type="email" id="email" name="email">
-          <small class="error" id="errEmail"></small>
-        </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com">
+            <small class="error" id="errEmail"></small>
+          </div>
 
-        <div class="form-group">
-          <label for="telepon">No. Telepon *</label>
-          <input type="tel" id="telepon" name="telepon">
-          <small class="error" id="errTelepon"></small>
-        </div>
+          <div class="form-group">
+            <label for="telepon">No. Telepon *</label>
+            <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890">
+            <small class="error" id="errTelepon"></small>
+          </div>
 
-        <div class="form-group">
-          <label for="alamat">Alamat Lengkap *</label>
-          <textarea id="alamat" rows="3"></textarea>
-          <small class="error" id="errAlamat"></small>
-        </div>
+          <div class="form-group">
+            <label for="alamat">Alamat Lengkap *</label>
+            <textarea id="alamat" rows="3" placeholder="Jalan, nomor rumah, kecamatan, kota"></textarea>
+            <small class="error" id="errAlamat"></small>
+          </div>
 
-        <div class="form-group">
-          <label for="metode">Metode Pembayaran *</label>
-          <select id="metode">
-            <option value="">— Pilih —</option>
-            <option>Transfer Bank</option>
-            <option>COD (Bayar di Tempat)</option>
-            <option>E-Wallet (OVO/GoPay/Dana)</option>
-          </select>
-          <small class="error" id="errMetode"></small>
-        </div>
+          <div class="form-group">
+            <label for="metode">Metode Pembayaran *</label>
+            <select id="metode">
+              <option value="">— Pilih —</option>
+              <option>Transfer Bank</option>
+              <option>COD (Bayar di Tempat)</option>
+              <option>E-Wallet (OVO/GoPay/Dana)</option>
+            </select>
+            <small class="error" id="errMetode"></small>
+          </div>
 
-        <div class="order-summary">
-          <h3>Total Pesanan: <span id="checkoutTotal">Rp 0</span></h3>
-        </div>
+          <div class="order-summary">
+            <h3>Total Pesanan: <span id="checkoutTotal">Rp 0</span></h3>
+          </div>
 
-        <button type="submit" class="btn-primary" style="width:100%">Buat Pesanan</button>
-      </form>
+          <button type="submit" class="btn-primary" style="width:100%">Buat Pesanan</button>
+        </form>
+      </div>
 
-      <section id="riwayatSection" class="riwayat">
-        <h2>Riwayat Pesanan</h2>
-        <div id="riwayatList"></div>
-      </section>
+      <p class="checkout-history-link">
+        Sudah pernah melakukan pemesanan? <a href="history.html" class="inline-link">Cek Riwayat Transaksi</a>
+      </p>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 SepatuKu — Individual Project</p>
+    <p>&copy; 2026 SepatuKu — Hyerio</p>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

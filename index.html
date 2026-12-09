@@ -6,19 +6,24 @@
   <title>SepatuKu — Toko Sepatu Online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
   <header>
     <nav class="navbar">
       <a href="index.html" class="logo">SepatuKu</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Beranda</a></li>
-        <li><a href="about.html">Tentang</a></li>
-        <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="history.html">Riwayat</a></li>
+          <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema"></button>
+      </div>
     </nav>
   </header>
 
@@ -54,14 +59,14 @@
       <label>Pilih Ukuran</label>
       <div id="sizeOptions" class="size-options"></div>
       <div class="modal-actions">
-        <button id="btnBatal">Batal</button>
-        <button id="btnTambah">Tambah ke Keranjang</button>
+        <button id="btnBatal" type="button">Batal</button>
+        <button id="btnTambah" type="button">Tambah ke Keranjang</button>
       </div>
     </div>
   </div>
 
   <footer>
-    <p>&copy; 2026 SepatuKu — Individual Project</p>
+    <p>&copy; 2026 SepatuKu — Hyerio</p>
   </footer>
 
   <!-- jQuery -->

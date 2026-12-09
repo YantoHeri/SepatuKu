@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Transaksi — SepatuKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">SepatuKu</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="history.html" class="active">Riwayat</a></li>
+          <li><a href="cart.html">Keranjang <span id="cartBadge" class="badge">0</span></a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="history-section">
+      <h1>Riwayat Transaksi</h1>
+      <p class="section-subtitle">Cek status dan detail pesanan Anda menggunakan nomor telepon atau nomor order.</p>
+
+      <div class="history-search-box">
+        <div class="history-search-row">
+          <div class="form-group history-search-input-wrap" style="margin-bottom: 0;">
+            <label for="searchTelepon">No. Telepon atau No. Order</label>
+            <input type="text" id="searchTelepon" placeholder="Contoh: 081234567890 atau SK-1700000000">
+          </div>
+          <div class="history-search-actions">
+            <button type="button" id="btnCariRiwayat" class="btn-primary">Cari Transaksi</button>
+            <button type="button" id="btnSemuaRiwayat" class="btn-secondary">Lihat Semua</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="riwayatList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SepatuKu — Hyerio</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>
